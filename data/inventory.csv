@@ -1,0 +1,11 @@
+item_id,name,category,quantity,reorder_level,unit_price
+HB-0142,Hex bolt 1/4 x 2 in,fasteners,35,50,0.45
+HB-0158,Hex bolt 5/16 x 2 in,fasteners,60,40,0.55
+WS-0201,Wood screw #8 x 1-1/2 in,fasteners,120,100,0.12
+PL-0210,PVC elbow 1/2 in,plumbing,18,10,1.29
+PL-0315,Teflon tape 1/2 in,plumbing,4,12,1.99
+EL-0105,Wire nuts 25 pack,electrical,9,15,3.49
+EL-0230,Outlet 15 amp white,electrical,22,10,2.79
+TL-0450,Claw hammer 16 oz,tools,7,5,14.99
+SN-0003,Ice melt 50 lb,seasonal,6,15,12.99
+SN-0012,Snow shovel 18 in,seasonal,11,8,24.99
