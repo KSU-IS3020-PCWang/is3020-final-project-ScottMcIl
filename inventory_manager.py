@@ -1,10 +1,13 @@
 # Inventory Maintenance Program
-# IS 3020 Final Project  Scott McIlhany
+# IS 3020 Final Project Scott McIlhany
 #
 # This program is made to track inventory for a hardware store.
-# Right now it can load the inventory from data/inventory.csv, show
-# every item, and save the inventory again when the program closes.
-# The rest of the menu options will be added in later versions.
+# Users can view inventory, add new items, record sales and deliveries,
+# see a low stock report, and search for an item.
+#
+# The inventory is saved to data/inventory.csv so it loads again the
+# next time the program is opened. Filtering by category, the total
+# inventory value, and the sale and delivery history will be added next.
 
 inventory_file_name = "data/inventory.csv"
 
@@ -58,7 +61,7 @@ def save_inventory(file_name, inventory):
 # Functions that keep asking until the user enters something valid
 
 def get_valid_number(prompt):
-    """This will keep  asking until the user enters a whole number that is 0 or higher."""
+    """This will keep asking until the user enters a whole number that is 0 or higher."""
     number = -1  # this starts as an invalid number so the loop runs at least once
 
     while number < 0:
@@ -74,7 +77,26 @@ def get_valid_number(prompt):
 
     return number
 
-# Functions for the main inventory featurs
+
+def get_valid_price(prompt):
+    """This keeps asking until the user enters a price that is 0 or higher."""
+    price = -1.0
+
+    while price < 0:
+        try:
+            price = float(input(prompt))
+
+            if price < 0:
+                print("Price cannot be negative.")
+
+        except ValueError:
+            # If someone types text instead of a number float() will fail and this catches it
+            print("Invalid price. Please enter a number like 4.99.")
+
+    return price
+
+
+# Functions for the main inventory features
 
 def display_inventory(inventory):
     """This prints every item in the inventory on its own line."""
@@ -84,6 +106,109 @@ def display_inventory(inventory):
         print("\n--- Current Inventory ---")
         for item in inventory:
             print(f"{item['item_id']} | {item['name']} | {item['category']} | Qty: {item['quantity']} | Reorder at: {item['reorder_level']} | ${item['unit_price']}")
+
+
+def find_item(inventory, item_id):
+    """This finds the item with a matching ID. It will return None if there is no match."""
+    for item in inventory:
+        # Both IDs use .lower() so "hb-0142" will still match "HB-0142"
+        if item["item_id"].lower() == item_id.lower():
+            return item
+
+    return None  # this only runs if the loop never found a match
+
+
+def add_item(inventory):
+    """This asks for the new item's information and adds it to the inventory list."""
+    item_id = input("Enter item ID (example HB-0142): ").strip().upper()
+    name = input("Enter item name: ").strip()
+    category = input("Enter category (example fasteners): ").strip().lower()
+
+    # This checks the text first. Commas are not allowed since they
+    # would break the line apart when the CSV file is loaded.
+    if item_id == "" or name == "" or category == "":
+        print("ID, name, and category cannot be blank.")
+    elif "," in item_id or "," in name or "," in category:
+        print("ID, name, and category cannot contain commas.")
+    elif find_item(inventory, item_id) is not None:
+        # Each item needs its own ID so similar items like different bolt sizes are tracked separately
+        print("An item with that ID already exists.")
+    else:
+        quantity = get_valid_number("Enter quantity on hand: ")
+        reorder_level = get_valid_number("Enter reorder level: ")
+        unit_price = get_valid_price("Enter unit price: ")
+
+        new_item = {
+            "item_id": item_id,
+            "name": name,
+            "category": category,
+            "quantity": quantity,
+            "reorder_level": reorder_level,
+            "unit_price": unit_price
+        }
+        inventory.append(new_item)
+        print(f"{name} added to inventory.")
+
+
+def update_quantity(inventory):
+    """This records a sale or delivery for an item and updates its quantity."""
+    item_id = input("Enter item ID: ").strip()
+    item = find_item(inventory, item_id)
+
+    if item is None:
+        print("Item not found.")
+    else:
+        print(f"{item['name']} currently has {item['quantity']} in stock.")
+        change_type = input("Type 'sale' or 'delivery': ").strip().lower()
+
+        if change_type == "delivery":
+            amount = get_valid_number("How many arrived? ")
+            item["quantity"] = item["quantity"] + amount
+            print(f"New quantity: {item['quantity']}")
+
+        elif change_type == "sale":
+            amount = get_valid_number("How many were sold? ")
+
+            # This makes sure the quantity can never go below zero
+            if amount > item["quantity"]:
+                print("Not enough stock for that sale.")
+            else:
+                item["quantity"] = item["quantity"] - amount
+                print(f"New quantity: {item['quantity']}")
+
+        else:
+            print("Invalid choice. Type sale or delivery.")
+
+
+def low_stock_report(inventory):
+    """This prints every item that has a quantity less than its reorder level."""
+    low_count = 0
+
+    print("\n--- Low-Stock Report ---")
+    for item in inventory:
+        if item["quantity"] < item["reorder_level"]:
+            print(f"{item['item_id']} | {item['name']}: {item['quantity']} left (reorder at {item['reorder_level']})")
+            low_count = low_count + 1
+
+    if low_count == 0:
+        print("All items are stocked.")
+    else:
+        print(f"{low_count} item(s) need to be reordered.")
+
+
+def search_items(inventory):
+    """This prints every item with a name that contains the word the user types."""
+    word = input("Enter part of the item name: ").strip().lower()
+    found_count = 0
+
+    for item in inventory:
+        # Both use .lower() so "Bolt" will still match "bolt"
+        if word in item["name"].lower():
+            print(f"{item['item_id']} | {item['name']} | Qty: {item['quantity']} | ${item['unit_price']}")
+            found_count = found_count + 1
+
+    if found_count == 0:
+        print("No matching items found.")
 
 
 # Main menu that runs the whole program
@@ -109,13 +234,13 @@ def main_menu():
         if choice == "1":
             display_inventory(inventory)
         elif choice == "2":
-            print("This option is not finished yet and will be added in a later version.")
+            add_item(inventory)
         elif choice == "3":
-            print("This option is not finished yet and will be added in a later version.")
+            update_quantity(inventory)
         elif choice == "4":
-            print("This option is not finished yet and will be added in a later version.")
+            low_stock_report(inventory)
         elif choice == "5":
-            print("This option is not finished yet and will be added in a later version.")
+            search_items(inventory)
         elif choice == "6":
             print("This option is not finished yet and will be added in a later version.")
         elif choice == "7":
@@ -131,3 +256,4 @@ def main_menu():
 
 # This starts the program
 main_menu()
+
