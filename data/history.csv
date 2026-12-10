@@ -1,0 +1,27 @@
+date,item_id,name,change_type,amount,new_quantity
+12/01/2026,SN-0003,Ice melt 50 lb,delivery,20,30
+12/01/2026,PT-0101,Interior paint 1 gal white,delivery,12,18
+12/02/2026,HB-0142,Hex bolt 1/4 x 2 in,sale,15,35
+12/02/2026,PL-0315,Teflon tape 1/2 in,sale,6,4
+12/02/2026,SN-0012,Snow shovel 18 in,sale,4,14
+12/03/2026,EL-0105,Wire nuts 25 pack,sale,5,13
+12/03/2026,TL-0620,Cordless drill 20V,sale,1,4
+12/03/2026,LG-0215,Potting soil 1 cu ft,sale,9,3
+12/04/2026,PT-0118,Paint roller 9 in,delivery,20,25
+12/04/2026,SN-0003,Ice melt 50 lb,sale,8,22
+12/04/2026,EL-0412,Extension cord 25 ft,sale,3,5
+12/05/2026,WS-0201,Wood screw #8 x 1-1/2 in,sale,30,120
+12/05/2026,PT-0125,Painters tape 1.5 in,sale,7,8
+12/05/2026,TL-0450,Claw hammer 16 oz,sale,2,5
+12/06/2026,EL-0310,LED bulb 60W 4 pack,delivery,24,40
+12/06/2026,SN-0003,Ice melt 50 lb,sale,10,12
+12/06/2026,PL-0402,PEX pipe 1/2 in x 10 ft,sale,6,30
+12/07/2026,HB-0144,Hex bolt 5/16 x 3 in,delivery,50,80
+12/07/2026,SN-0012,Snow shovel 18 in,sale,3,11
+12/07/2026,PT-0101,Interior paint 1 gal white,sale,4,14
+12/08/2026,SN-0003,Ice melt 50 lb,sale,6,6
+12/08/2026,EL-0105,Wire nuts 25 pack,sale,4,9
+12/08/2026,TL-0450,Claw hammer 16 oz,sale,2,3
+12/09/2026,HB-0145,Hex bolt 5/16 x 4 in,sale,10,40
+12/09/2026,PL-0210,PVC elbow 1/2 in,sale,4,18
+12/09/2026,TL-0735,Utility knife,sale,2,18
