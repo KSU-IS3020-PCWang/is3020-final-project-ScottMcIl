@@ -42,4 +42,6 @@ I also closed and reopened it to make sure everything got saved.
 
 ## AI Use
 
-Complete `AI_USAGE.md` and summarize the most important AI-assisted improvements here.
+I used Claude to improve my original version of the program. The main changes were saving after every change,
+filling in the date automatically, skipping bad lines in the CSV files instead of crashing, asking the user again when a field is left blank,
+and warning when an item gets low. More details are in AI_USAGE.md.
